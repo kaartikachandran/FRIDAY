@@ -268,9 +268,9 @@ Deployment instructions and the public website URL will be added after productio
 
 **Project:** FRIDAY – AI-Powered Global Technology News Companion
 
-**Developer:** YOUR NAME
+**Developer:** Kaartika C
 
-**GitHub:** YOUR-GITHUB-USERNAME
+**GitHub:** kaartikachandran
 
 ---
 
