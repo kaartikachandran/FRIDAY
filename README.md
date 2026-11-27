@@ -12,7 +12,7 @@
 
 ## 🌐 Live Demo
 
-**Live Website:** Coming soon – deployment in progress.
+**Live Website:** (https://friday-frontend-production.up.railway.app)
 
 **GitHub Repository:** [FRIDAY](https://github.com/YOUR-GITHUB-USERNAME/FRIDAY)
 
