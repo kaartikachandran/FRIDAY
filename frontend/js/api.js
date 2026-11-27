@@ -21,9 +21,8 @@
         return global.FRIDAY_CONFIG.API_URL;
       }
       const override = global.localStorage.getItem("friday_backend_api_url");
-      if (override) return override;
+      if (override) return override.replace(/\/+$/, "");
 
-      // In browser over HTTP/HTTPS, auto-detect the current host origin
       if (global.location && (global.location.protocol === "http:" || global.location.protocol === "https:")) {
         return global.location.origin;
       }

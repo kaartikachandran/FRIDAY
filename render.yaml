@@ -1,13 +1,12 @@
-# FRIDAY Production Blueprint for Render (Stage 12 Feature K)
-# Automatically orchestrates:
-# 1. Managed PostgreSQL database (persistent storage)
-# 2. FastAPI backend web service (with RAG, news scheduler, and Gemini API)
-# 3. Frontend static site (Aurora Blue UI)
+# FRIDAY Production Blueprint for Render (Stage 12 Unified Web Architecture)
+# Orchestrates:
+# 1. Managed PostgreSQL Database (friday-postgres)
+# 2. Unified FastAPI Web Service (friday-app) serving both REST API (/api) & Frontend UI (/)
 
 services:
-  # --- 1. BACKEND FASTAPI WEB SERVICE ---
+  # --- 1. UNIFIED FASTAPI WEB SERVICE (API + FRONTEND) ---
   - type: web
-    name: friday-backend
+    name: friday-app
     runtime: python
     region: oregon
     plan: free
@@ -29,35 +28,14 @@ services:
         sync: false  # Enter your live Gemini API key securely in the Render Dashboard
       - key: FRIDAY_GEMINI_MODEL
         value: gemini-2.5-flash
+      - key: FRIDAY_ENABLE_SCHEDULER
+        value: "True"
       - key: FRIDAY_NEWS_COLLECTION_INTERVAL
         value: "900"
       - key: FRIDAY_CORS_ORIGINS
         value: "*"
 
-  # --- 2. FRONTEND STATIC SITE ---
-  - type: web
-    name: friday-frontend
-    runtime: static
-    region: oregon
-    plan: free
-    buildCommand: ""
-    staticPublishPath: frontend
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-      - path: /*
-        name: X-Frame-Options
-        value: DENY
-      - path: /*
-        name: Referrer-Policy
-        value: strict-origin-when-cross-origin
-    routes:
-      - type: rewrite
-        source: /
-        destination: /index.html
-
-# --- 3. MANAGED PERSISTENT POSTGRESQL DATABASE ---
+# --- 2. MANAGED PERSISTENT POSTGRESQL DATABASE ---
 databases:
   - name: friday-postgres
     region: oregon
