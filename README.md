@@ -1,216 +1,281 @@
-# FRIDAY — Global Technology News Platform & Conversational AI Assistant
+# FRIDAY – AI-Powered Global Technology News Companion
 
-FRIDAY is a production-ready, full-stack global technology news platform and intelligent AI companion designed to keep developers, researchers, and tech enthusiasts ahead of developments across Artificial Intelligence, Semiconductors, Cybersecurity, Cloud Infrastructure, Quantum Computing, Software Engineering, and Emerging Technologies.
+<p align="center">
+  <strong>Your intelligent companion for understanding the world of technology.</strong>
+</p>
 
----
-
-## Key Features & Capabilities
-
-- **High-Density Editorial News Platform:**
-  - Real external technology news ingestion from major technology publishers (TechCrunch, The Verge, Ars Technica, Google News Technology, Hacker News).
-  - Genuine breaking news banner with verified timestamps and publisher metadata.
-  - Transparent dual-ranking views: Top Stories (popularity/recency weighted) and Chronological Latest News.
-  - Multi-category navigation (AI & ML, Chips & Hardware, Cybersecurity, Software, Cloud & Infra, Mobile & Web, Quantum, Business) with responsive company discovery pills (NVIDIA, Google, Intel, Apple, OpenAI, Microsoft, AMD, TSMC, etc.).
-  - Automatic relevant editorial thumbnail extraction with high-resolution SVG fallback banners.
-
-- **Deep Article Enrichment & Long-Form Intelligence:**
-  - Dedicated full-page reading experience (`/pages/article.html?id=...`).
-  - Pre-computed 150–250 word Executive Overviews and 400–700 word Deep-Dive Reports for in-depth analysis.
-  - Key technical takeaways, market impact indicators, and direct links to original external publishers.
-
-- **Advanced Conversational AI & RAG Engine:**
-  - Google Gemini 2.5 Flash conversational intelligence with context awareness.
-  - Retrieval-Augmented Generation (RAG) with 768-dimensional vector embeddings and hybrid BM25/keyword scoring over 1,000+ indexed chunked articles.
-  - Source-grounded citations with clickable link chips and zero hallucination safeguards.
-  - Multi-style AI summarization (Executive, Technical, Why It Matters, Key Takeaways).
-
-- **Restored Original Natural Voice Agent:**
-  - Conversational voice interaction using Web Speech API STT and SpeechSynthesis TTS.
-  - Original male voice profile calibrated with warm pitch and natural conversational cadence.
-  - Zero-dependency browser TTS with backend configuration support for third-party neural audio providers.
-
-- **Full User Authentication & Personalization:**
-  - Secure bcrypt password hashing with JWT bearer authentication.
-  - User profiles, saved bookmarks, categorized reading histories, and persistent multi-turn chat sessions.
+<p align="center">
+  An AI-powered technology news platform that brings together global technology updates, intelligent news discovery, detailed article explanations, and conversational AI in one place.
+</p>
 
 ---
 
-## System Architecture
+## 🌐 Live Demo
 
-FRIDAY is built as a unified web application optimized for deployment on cloud platforms such as Render, Railway, or Fly.io:
+**Live Website:** Coming soon – deployment in progress.
+
+**GitHub Repository:** [FRIDAY](https://github.com/YOUR-GITHUB-USERNAME/FRIDAY)
+
+> The live website link will be added here once the production deployment is complete.
+
+---
+
+## 📌 About the Project
+
+FRIDAY is an AI-powered global technology news platform designed to help users stay informed about the rapidly evolving technology industry.
+
+Instead of visiting multiple websites to follow different technology developments, users can explore technology news through a centralized platform.
+
+FRIDAY covers a broad range of technology domains, including Artificial Intelligence, Machine Learning, Large Language Models, semiconductors, GPUs, CPUs, cybersecurity, cloud computing, software development, robotics, startups, and technology careers.
+
+The platform combines automated news collection, intelligent categorization, AI-generated explanations, and Retrieval-Augmented Generation (RAG) to make technology news easier to discover and understand.
+
+FRIDAY is designed to go beyond simply displaying headlines. It aims to help users understand what happened, why it matters, the technology behind the development, and its potential impact on the industry.
+
+---
+
+## ✨ Key Features
+
+### 📰 1. Global Technology News
+- Collects technology news from multiple publishers and news sources.
+- Covers major technology companies and emerging technology developments.
+- Organizes articles into relevant technology categories.
+- Reduces duplicate news entries.
+- Provides access to the latest available technology updates.
+
+### 🤖 2. AI-Powered News Intelligence
+- Generates detailed AI-assisted news overviews.
+- Explains complex technological developments in understandable language.
+- Provides expanded article reports when sufficient source information is available.
+- Helps users understand the significance and industry impact of important developments.
+
+### 🧠 3. Retrieval-Augmented Generation (RAG)
+- Processes news articles into smaller searchable chunks.
+- Generates vector embeddings for semantic search.
+- Retrieves relevant information to support AI responses.
+- Combines semantic and keyword-based retrieval.
+- Provides source references to help users verify information.
+
+### 💬 4. Intelligent AI Chatbot
+- Allows users to ask questions about technology.
+- Helps users explore news and understand technical concepts.
+- Uses relevant retrieved information to provide contextual answers.
+- Connects news discovery with conversational AI.
+
+### 🔐 5. User Authentication and Personalization
+- User registration and login.
+- Secure password handling.
+- Token-based authentication.
+- User preferences and profile management.
+- Saved articles and chat history.
+
+### 🔊 6. Voice Interaction
+- Voice input for conversational interaction.
+- Text-to-speech responses.
+- A dedicated FRIDAY voice experience.
+
+### 🖼️ 7. Visual News Experience
+- Article images and relevant visual assets.
+- Structured news cards and article pages.
+- Category-based news discovery.
+- Responsive interface for different screen sizes.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, FastAPI |
+| Database | SQLite (local development), PostgreSQL (production deployment) |
+| ORM | SQLAlchemy |
+| AI Integration | Google Gemini API |
+| AI Architecture | Retrieval-Augmented Generation (RAG) |
+| Embeddings | Vector embeddings |
+| News Collection | RSS feeds and news APIs |
+| Authentication | JWT-based authentication and password hashing |
+| API Server | Uvicorn |
+| Deployment | Render |
+| Version Control | Git and GitHub |
+
+---
+
+## 🏗️ System Architecture
+
+FRIDAY follows a frontend-backend architecture.
+
+1. **Frontend:** Provides the user interface for browsing news, reading articles, managing profiles, and interacting with the chatbot.
+2. **Backend:** FastAPI handles API requests, authentication, news operations, AI processing, and application logic.
+3. **News Collection:** Collects news from configured RSS feeds and API sources.
+4. **Database:** Stores application data, articles, user information, saved articles, and chat history.
+5. **AI Processing:** Gemini supports AI-powered explanations and conversational responses.
+6. **RAG Pipeline:** Chunks articles, generates embeddings, indexes content, and retrieves relevant information for contextual answers.
+7. **Deployment:** The FastAPI application serves the frontend and backend through a unified production service.
+
+---
+
+## 📂 Project Structure
 
 ```text
 FRIDAY/
+│
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes/          # REST API endpoints (health, auth, users, articles, news, ai, chat)
-│   │   ├── database/            # SQLAlchemy 2.0 engine, Base models, schema migrations
-│   │   ├── models/              # User, NewsArticle, ArticleChunk, SavedArticle, ChatMessage
-│   │   ├── schemas/             # Pydantic v2 validation schemas
+│   │   ├── api/
+│   │   │   └── routes/
+│   │   ├── core/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── schemas/
 │   │   ├── services/
-│   │   │   ├── ai/              # GeminiProvider, RAG retriever, chunking, embeddings
-│   │   │   ├── news/            # RSS & API source adapters, news collector, scheduler
-│   │   │   └── tts/             # Natural voice profile & speech service
-│   │   ├── config.py            # Unified environment configuration
-│   │   └── main.py              # FastAPI app factory, lifespan, CORS, and static mount
-│   └── requirements.txt         # Production backend dependencies
+│   │   │   ├── ai/
+│   │   │   ├── news/
+│   │   │   └── tts/
+│   │   ├── config.py
+│   │   └── main.py
+│   └── requirements.txt
+│
 ├── frontend/
-│   ├── assets/images/           # SVG mascots, icons, and company logos
-│   ├── css/                     # Aurora Blue design system, themes, and responsive stylesheets
-│   ├── js/                      # api.js, config.js, dashboard.js, chatbot.js, voice.js, etc.
-│   ├── pages/                   # dashboard.html, article.html, category.html, login.html, etc.
-│   └── index.html               # Public homepage / landing page
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── pages/
+│   └── index.html
+│
 ├── scripts/
-│   └── seed_postgres_from_sqlite.py  # Production PostgreSQL seeding migration script
-├── render.yaml                  # Infrastructure-as-code blueprint for Render
-├── Procfile                     # Web process definition for Render & Heroku
-├── .env.example                 # Production environment variable template
-└── .gitignore                   # Excludes credentials, databases, cache, and virtual environments
+│   └── seed_postgres_from_sqlite.py
+│
+├── .env.example
+├── .gitignore
+├── README.md
+└── render.yaml
 ```
 
 ---
 
-## Local Development Setup
+## ⚙️ Installation and Setup
 
-### 1. Prerequisites
-- Python 3.11+ (Python 3.14 compatible)
-- Google Gemini API Key ([Google AI Studio](https://aistudio.google.com/))
+### Prerequisites
 
-### 2. Installation
+- Python 3.10 or later (use a version compatible with the project dependencies).
+- Git.
+- Google Gemini API key.
+- A code editor such as VS Code.
+
+### 1. Clone the repository
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/friday.git
-cd friday
+git clone https://github.com/YOUR-GITHUB-USERNAME/FRIDAY.git
+cd FRIDAY
+```
 
-# Create and activate Python virtual environment
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# Linux/macOS:
-source .venv/bin/activate
+### 2. Create a virtual environment
 
-# Install backend dependencies
+Windows:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r backend/requirements.txt
 ```
 
-### 3. Environment Configuration
+### 4. Configure environment variables
 
-Copy the `.env.example` file to `.env`:
+Create a `.env` file using `.env.example` as a reference.
 
-```bash
-cp .env.example .env
-```
+Add your own API key and required application configuration.
 
-Set your Google Gemini API key:
-```env
-FRIDAY_GEMINI_API_KEY=your_actual_gemini_api_key_here
-FRIDAY_JWT_SECRET=your_custom_secure_random_string
-```
+Never upload your actual `.env` file or expose API keys, passwords, or JWT secrets publicly.
 
-### 4. Running the Application
+### 5. Start the backend
 
-Start the FastAPI unified web server:
+From the project root:
 
 ```bash
-uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
+uvicorn app.main:app --reload --app-dir backend
 ```
 
-Open your browser at:
-- **Web App:** [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- **API Documentation (Swagger UI):** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-- **API Health Check:** [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
+### 6. Open FRIDAY
 
----
+Visit:
 
-## Production Deployment to Render
-
-FRIDAY is pre-configured with a Render Blueprint (`render.yaml`) that deploys:
-1. **Managed PostgreSQL Database (`friday-postgres`):** High-availability persistent database.
-2. **Unified FastAPI Web Service (`friday-backend`):** Serves both the high-performance REST API and the static frontend UI directly on `https://your-service.onrender.com`.
-
-### Option A: 1-Click Blueprint Deployment (Recommended)
-
-1. Push your repository to **GitHub** (ensure private or public based on your preference).
-2. Go to the [Render Dashboard](https://dashboard.render.com).
-3. Click **New +** → **Blueprint**.
-4. Connect your GitHub repository.
-5. Render reads `render.yaml` automatically and configures:
-   - Python 3.11+ build environment.
-   - Build Command: `pip install -r backend/requirements.txt`.
-   - Start Command: `uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT`.
-   - Linked PostgreSQL database connection string (`DATABASE_URL`).
-6. In the Render Dashboard, fill in the secret environment variables:
-   - `FRIDAY_GEMINI_API_KEY`: Your Google Gemini API key.
-   - `FRIDAY_JWT_SECRET`: A secure random 64-character secret.
-7. Click **Apply**.
-
-### Option B: Manual Web Service Deployment
-
-1. Create a **PostgreSQL** instance on Render named `friday-postgres`. Copy its Internal Database URL.
-2. Create a **Web Service** on Render connected to your repository:
-   - **Environment:** Python
-   - **Build Command:** `pip install -r backend/requirements.txt`
-   - **Start Command:** `uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT`
-   - **Health Check Path:** `/api/health`
-3. Add Environment Variables:
-   - `DATABASE_URL`: `postgresql://user:pass@host/db` (from step 1)
-   - `FRIDAY_GEMINI_API_KEY`: Your Gemini API key
-   - `FRIDAY_JWT_SECRET`: Random secure string
-   - `FRIDAY_ENABLE_SCHEDULER`: `True`
-   - `FRIDAY_HOST`: `0.0.0.0`
-4. Click **Deploy Web Service**.
-
-### Optional: Seeding Production Database from Local SQLite
-
-To migrate pre-indexed articles, summaries, and vector embeddings to your production Render PostgreSQL database:
-
-```bash
-# Set your Render External PostgreSQL Connection URL
-export FRIDAY_DATABASE_URL="postgresql://user:password@host.render.com/friday_db"
-
-# Run the migration seeder script
-python scripts/seed_postgres_from_sqlite.py
+```text
+http://127.0.0.1:8000
 ```
 
----
-
-## Environment Variables Reference
-
-| Variable | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `DATABASE_URL` / `FRIDAY_DATABASE_URL` | No | `sqlite:///backend/friday.db` | PostgreSQL connection string or local SQLite path |
-| `FRIDAY_GEMINI_API_KEY` | **Yes** | `""` | Google Gemini API Key for conversational AI & RAG summaries |
-| `FRIDAY_GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model variant |
-| `FRIDAY_JWT_SECRET` | **Yes (Prod)**| `dev_secret_key` | Secret key for signing user authentication JWT tokens |
-| `FRIDAY_HOST` | No | `0.0.0.0` | Host IP address to bind server |
-| `PORT` / `FRIDAY_PORT` | No | `8000` | Port provided automatically by Render ($PORT) |
-| `FRIDAY_ENABLE_SCHEDULER` | No | `True` | Set to `True` to enable automated 15-minute background RSS ingestion |
-| `FRIDAY_NEWS_COLLECTION_INTERVAL` | No | `900` | News collection cycle frequency in seconds (default 15m) |
-| `FRIDAY_TTS_VOICE_NAME` | No | `FRIDAY Natural Male` | Voice profile for Web Speech audio synthesis |
-| `FRIDAY_CORS_ORIGINS` | No | `""` | Additional comma-separated external allowed CORS origins |
+The application serves the frontend and backend through the FastAPI service.
 
 ---
 
-## Security & Privacy Guidelines
+## 🚀 Deployment
 
-- **No Secrets in Source Control:** `.env`, `*.db`, SQLite files, `.venv`, and temporary test artifacts are strictly excluded via `.gitignore`.
-- **Database Credentials:** In production, use Render secret environment variables; never hardcode passwords.
-- **Client Storage:** Authentication tokens are stored in `sessionStorage` and automatically expire. Passwords are never stored on the frontend.
-- **API Guardrails:** News collection feeds run through an HTML sanitization engine to block script injection.
+FRIDAY is configured for deployment using Render.
 
----
+The deployment configuration is provided in:
 
-## Verification & Testing
-
-To run the automated master test suite covering database connections, news collection, RAG vector retrieval, AI chat intelligence, and auth flows:
-
-```bash
-python scratch/test_stage12_master.py
+```text
+render.yaml
 ```
 
+The production architecture uses:
+- A Render web service for the FastAPI application.
+- PostgreSQL for persistent production database storage.
+- Environment variables for API keys and application secrets.
+- A unified frontend and backend deployment.
+
+Deployment instructions and the public website URL will be added after production deployment.
+
 ---
 
-## License
+## 🔒 Security
 
-MIT License. Designed and built with Google Gemini AI intelligence.
+- Passwords are handled using secure password hashing.
+- Authentication uses token-based security.
+- API keys and sensitive configuration belong in environment variables.
+- Local databases and virtual environments are excluded from version control.
+- Production secrets must be configured through the hosting provider.
+
+---
+
+## 🎯 Project Objectives
+
+- Make global technology news easier to access.
+- Help users understand complex technology developments.
+- Integrate conversational AI with real news information.
+- Demonstrate practical applications of Python, backend development, databases, AI, and RAG.
+- Build and deploy a complete full-stack AI application.
+
+---
+
+## 🔮 Future Enhancements
+
+- More global technology news sources.
+- Improved multilingual news explanations.
+- More advanced personalized news recommendations.
+- Enhanced voice interaction.
+- Additional AI research and industry intelligence features.
+- Further improvements to search and retrieval accuracy.
+
+---
+
+## 👨‍💻 Author
+
+**Project:** FRIDAY – AI-Powered Global Technology News Companion
+
+**Developer:** Kaartika C
+
+**GitHub:** kaartikachandran
+
+---
+
+## ⭐ Support
+
+If you find this project interesting, consider giving the repository a star on GitHub!
+
+**FRIDAY – Stay informed. Understand technology. Think smarter.**
