@@ -14,7 +14,7 @@
 
 **Live Website:** (https://friday-frontend-production.up.railway.app)
 
-**GitHub Repository:** [FRIDAY](https://github.com/YOUR-GITHUB-USERNAME/FRIDAY)
+**GitHub Repository:** [FRIDAY](https://github.com/kaartikachandran/FRIDAY)
 
 > The live website link will be added here once the production deployment is complete.
 
