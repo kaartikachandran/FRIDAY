@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding &amp; Interests — FRIDAY</title>
+  <meta name="description" content="Personalize your FRIDAY experience by selecting technology interests and companion preferences.">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/onboarding.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="FRIDAY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-eyes"><span></span><span></span></span>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">FRIDAY</span>
+          <span class="brand-tag">AI Tech Companion</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="nav-menu" id="primary-nav" data-nav-menu>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="onboarding.html" aria-current="page">Onboarding</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="login.html">Login</a>
+          <a class="btn btn-secondary" href="register.html">Register</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="onboarding-page">
+    <div class="container onboarding-container">
+      <!-- Progress Stepper -->
+      <nav class="onboarding-stepper" aria-label="Onboarding steps">
+        <div class="stepper-track" aria-hidden="true">
+          <div class="stepper-track-fill" data-progress-fill></div>
+        </div>
+        <ol class="stepper-list">
+          <li class="stepper-item is-active" data-step-indicator="1">
+            <span class="stepper-badge">1</span>
+            <span>Welcome</span>
+          </li>
+          <li class="stepper-item" data-step-indicator="2">
+            <span class="stepper-badge">2</span>
+            <span>Tech Interests</span>
+          </li>
+          <li class="stepper-item" data-step-indicator="3">
+            <span class="stepper-badge">3</span>
+            <span>Preferences</span>
+          </li>
+          <li class="stepper-item" data-step-indicator="4">
+            <span class="stepper-badge">4</span>
+            <span>Review</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="onboarding-card">
+        <!-- Screen 1: Welcome -->
+        <section class="onboarding-screen is-active" data-step-screen="1" aria-labelledby="step1-title">
+          <div class="welcome-grid">
+            <div class="welcome-copy">
+              <span class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Personalize Your Workspace
+              </span>
+              <h1 id="step1-title">Let&rsquo;s tailor FRIDAY to the technology you care about</h1>
+              <p>
+                In a quick two-step setup, you&rsquo;ll choose your core technology domains and tell FRIDAY how you prefer explanations and briefings.
+              </p>
+
+              <ul class="welcome-points">
+                <li>
+                  <span class="welcome-point-dot" aria-hidden="true"></span>
+                  <span>Pick multiple technology categories to guide future news recommendations.</span>
+                </li>
+                <li>
+                  <span class="welcome-point-dot" aria-hidden="true"></span>
+                  <span>Set your preferred explanation depth, briefing timing, and interaction options.</span>
+                </li>
+                <li>
+                  <span class="welcome-point-dot" aria-hidden="true"></span>
+                  <span>You will always be able to update these choices later in Profile Settings.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="welcome-mascot-box">
+              <span class="mascot-stage-pill">
+                <span class="mascot-stage-dot" aria-hidden="true"></span>
+                FRIDAY Setup Companion
+              </span>
+              <img
+                src="../assets/friday-mascot.svg"
+                alt="FRIDAY robot mascot with white and silver shell, glossy dark visor, and glowing cyan eyes"
+                width="196"
+                height="208"
+              >
+              <p class="welcome-mascot-quote">
+                &ldquo;Hi! Tell me which areas of technology matter most to you so I can keep your briefings sharp and relevant.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <div class="onboarding-actions">
+            <a class="btn btn-ghost" href="../index.html">Back to Home</a>
+            <div class="onboarding-actions-right">
+              <button class="btn btn-primary btn-lg" type="button" data-next-step>
+                Choose Interests
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen 2: Interest Selection -->
+        <section class="onboarding-screen" data-step-screen="2" aria-labelledby="step2-title">
+          <div class="screen-header">
+            <div>
+              <span class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Step 2 of 4
+              </span>
+              <h2 id="step2-title">Select your technology interests</h2>
+              <p>Choose at least one topic below. Select as many as you follow—these preferences will guide your news dashboard and recommendations.</p>
+            </div>
+
+            <div class="selection-toolbar">
+              <span class="selection-count" data-selected-count>0 selected</span>
+              <button class="toolbar-link-btn" type="button" data-select-all>Select all</button>
+              <button class="toolbar-link-btn" type="button" data-clear-all>Clear</button>
+            </div>
+          </div>
+
+          <div class="onboarding-banner" id="interests-banner" role="status" aria-live="polite"></div>
+
+          <div class="interests-grid" id="interests-grid">
+            <label class="interest-card">
+              <input class="interest-checkbox" type="checkbox" name="interests" value="Artificial Intelligence">
+              <span class="interest-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4Z"></path>
+                  <path d="M9 18v3"></path>
+                  <path d="M15 18v3"></path>
+                </svg>
+              </span>
+              <span class="interest-body">
+                <span class="interest-title">Artificial Intelligence</span>
+                <span class="interest-desc">Foundation models, AI agents, research breakthroughs, and practical AI systems.</span>
+              </span>
+              <span class="interest-check-indicator" aria-hidden="true">&#10003;</span>
+            </label>
+
+            <label class="interest-card">
+              <input class="interest-checkbox" type="checkbox" name="interests" value="Semiconductors and Chips">
+              <span class="interest-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+                </svg>
+              </span>
+              <span class="interest-body">
+                <span class="interest-title">Semiconductors and Chips</span>
+                <span class="interest-desc">GPUs, CPUs, AI accelerators, foundry manufacturing, and silicon architecture.</span>
+              </span>
+              <span class="interest-check-indicator" aria-hidden="true">&#10003;</span>
+            </label>
+
+            <label class="interest-card">
+              <input class="interest-checkbox" type="checkbox" name="interests" value="Cybersecurity">
+              <span class="interest-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <span class="interest-body">
+                <span class="interest-title">Cybersecurity</span>
+                <span class="interest-desc">Threat intelligence, zero-trust security, vulnerability advisories, and privacy tech.</span>
+              </span>
+              <span class="interest-check-indicator" aria-hidden="true">&#10003;</span>
+            </label>
+
+            <label class="interest-card">
+              <input class="interest-checkbox" type="checkbox" name="interests" value="Software and Development">
+              <span class="interest-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="interest-body">
+                <span class="interest-title">Software and Development</span>
+                <span class="interest-desc">Programming languages, developer tools, open-source releases, and engineering practices.</span>
+              </span>
+              <span class="interest-check-indicator" aria-hidden="true">&#10003;</span>
+            </label>
+
+            <label class="interest-card">
+              <input class="interest-checkbox" type="checkbox" name="interests" value="Cloud Computing">
+              <span class="interest-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                </svg>
+              </span>
+              <span class="interest-body">
+                <span class="interest-title">Cloud Computing</span>
+                <span class="interest-desc">Cloud infrastructure, distributed databases, serverless platforms, and AI compute scaling.</span>
+              </span>
+              <span class="interest-check-indicator" aria-hidden="true">&#10003;</span>
+            </label>
+
+            <label class="interest-card">
+              <input class="interest-checkbox" type="checkbox" name="interests" value="Robotics and Automation">
+              <span class="interest-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="8" width="16" height="11" rx="3"></rect>
+                  <path d="M12 4v4"></path>
+                  <circle cx="9" cy="13" r="1.5"></circle>
+                  <circle cx="15" cy="13" r="1.5"></circle>
+                </svg>
+              </span>
+              <span class="interest-body">
+                <span class="interest-title">Robotics and Automation</span>
+                <span class="interest-desc">Embodied AI, autonomous machines, industrial automation, and hardware sensors.</span>
+              </span>
+              <span class="interest-check-indicator" aria-hidden="true">&#10003;</span>
+            </label>
+
+            <label class="interest-card">
+              <input class="interest-checkbox" type="checkbox" name="interests" value="Startups and Technology Business">
+              <span class="interest-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+              </span>
+              <span class="interest-body">
+                <span class="interest-title">Startups and Technology Business</span>
+                <span class="interest-desc">Emerging startups, product launches, enterprise strategy, and industry shifts.</span>
+              </span>
+              <span class="interest-check-indicator" aria-hidden="true">&#10003;</span>
+            </label>
+          </div>
+
+          <div class="onboarding-actions">
+            <button class="btn btn-secondary" type="button" data-prev-step>Back</button>
+            <div class="onboarding-actions-right">
+              <button class="btn btn-primary btn-lg" type="button" data-next-step>
+                Continue to Preferences
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen 3: Preference Interface -->
+        <section class="onboarding-screen" data-step-screen="3" aria-labelledby="step3-title">
+          <div class="screen-header">
+            <div>
+              <span class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Step 3 of 4
+              </span>
+              <h2 id="step3-title">Customize how FRIDAY assists you</h2>
+              <p>Set your preferred reading depth, daily briefing schedule, and recommendation controls.</p>
+            </div>
+          </div>
+
+          <div class="preference-groups">
+            <div class="preference-group">
+              <h3>Explanation Style</h3>
+              <p class="preference-group-hint">How detailed should FRIDAY be when explaining technical topics?</p>
+              <div class="option-cards-3" data-radio-group="explanationStyle">
+                <label class="choice-card">
+                  <input type="radio" name="explanationStyle" value="Plain Language">
+                  <span class="choice-card-top">
+                    <span class="choice-card-title">Plain Language</span>
+                  </span>
+                  <p>Clear analogies and everyday explanations with minimal technical jargon.</p>
+                </label>
+
+                <label class="choice-card is-selected">
+                  <input type="radio" name="explanationStyle" value="Balanced" checked>
+                  <span class="choice-card-top">
+                    <span class="choice-card-title">Balanced</span>
+                    <span class="choice-tag">Recommended</span>
+                  </span>
+                  <p>Approachable summaries paired with essential engineering and industry context.</p>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="explanationStyle" value="Technical Deep Dive">
+                  <span class="choice-card-top">
+                    <span class="choice-card-title">Technical Deep Dive</span>
+                  </span>
+                  <p>Architecture details, specifications, benchmarks, and developer-level clarity.</p>
+                </label>
+              </div>
+            </div>
+
+            <div class="preference-group">
+              <h3>Daily Briefing Cadence</h3>
+              <p class="preference-group-hint">Choose when you would like your personalized technology summary organized.</p>
+              <div class="option-cards-3" data-radio-group="briefingCadence">
+                <label class="choice-card is-selected">
+                  <input type="radio" name="briefingCadence" value="Morning Briefing" checked>
+                  <span class="choice-card-top">
+                    <span class="choice-card-title">Morning Briefing</span>
+                    <span class="choice-tag">Default</span>
+                  </span>
+                  <p>Start the day with a focused summary of key tech developments.</p>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="briefingCadence" value="Evening Digest">
+                  <span class="choice-card-top">
+                    <span class="choice-card-title">Evening Digest</span>
+                  </span>
+                  <p>Catch up on the day&rsquo;s major announcements in one calm wrap-up.</p>
+                </label>
+
+                <label class="choice-card">
+                  <input type="radio" name="briefingCadence" value="On Demand Only">
+                  <span class="choice-card-top">
+                    <span class="choice-card-title">On Demand Only</span>
+                  </span>
+                  <p>Browse and ask FRIDAY whenever you decide to open the dashboard.</p>
+                </label>
+              </div>
+            </div>
+
+            <div class="preference-group">
+              <h3>Companion Controls</h3>
+              <div class="toggle-list">
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-row-title">Personalized Recommendations</div>
+                    <div class="toggle-row-desc">Allow FRIDAY to tailor suggested articles based on your interests and reading activity.</div>
+                  </div>
+                  <label class="switch-control" aria-label="Enable personalized recommendations">
+                    <input type="checkbox" id="pref-recommendations" checked>
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div class="toggle-row-title">Voice Interaction Ready</div>
+                    <div class="toggle-row-desc">Enable microphone and spoken playback options by default when browser voice features arrive.</div>
+                  </div>
+                  <label class="switch-control" aria-label="Enable voice interaction preference">
+                    <input type="checkbox" id="pref-voice" checked>
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="onboarding-actions">
+            <button class="btn btn-secondary" type="button" data-prev-step>Back</button>
+            <div class="onboarding-actions-right">
+              <button class="btn btn-primary btn-lg" type="button" data-next-step>
+                Review Summary
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen 4: Summary & Local Preview Save -->
+        <section class="onboarding-screen" data-step-screen="4" aria-labelledby="step4-title">
+          <div class="screen-header">
+            <div>
+              <span class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Step 4 of 4
+              </span>
+              <h2 id="step4-title">Review your FRIDAY preferences</h2>
+              <p>Confirm your selected technology interests and companion preferences below.</p>
+            </div>
+          </div>
+
+          <div class="onboarding-banner" id="summary-banner" role="status" aria-live="polite"></div>
+
+          <div class="summary-mascot-strip">
+            <img
+              src="../assets/friday-mascot.svg"
+              alt="FRIDAY robot mascot"
+              width="54"
+              height="57"
+            >
+            <p>
+              <strong>FRIDAY is calibrated to your choices.</strong> Review your domains and companion preferences below—you can adjust them anytime.
+            </p>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-box">
+              <div class="summary-box-header">
+                <h3>Selected Technology Interests</h3>
+                <button class="toolbar-link-btn" type="button" data-jump-step="2">Edit interests</button>
+              </div>
+              <div class="summary-chips" id="summary-interests"></div>
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-box-header">
+                <h3>Companion &amp; Briefing Settings</h3>
+                <button class="toolbar-link-btn" type="button" data-jump-step="3">Edit preferences</button>
+              </div>
+              <dl class="summary-dl">
+                <div class="summary-dl-item">
+                  <dt>Explanation Style</dt>
+                  <dd id="summary-explanation">Balanced</dd>
+                </div>
+                <div class="summary-dl-item">
+                  <dt>Briefing Cadence</dt>
+                  <dd id="summary-cadence">Morning Briefing</dd>
+                </div>
+                <div class="summary-dl-item">
+                  <dt>Personalized Recommendations</dt>
+                  <dd id="summary-recommendations">Enabled</dd>
+                </div>
+                <div class="summary-dl-item">
+                  <dt>Voice Interaction Preference</dt>
+                  <dd id="summary-voice">Enabled</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="onboarding-actions">
+            <button class="btn btn-secondary" type="button" data-prev-step>Back</button>
+            <div class="onboarding-actions-right">
+              <button class="btn btn-ghost" type="button" data-reset-preferences>Reset</button>
+              <button class="btn btn-primary btn-lg" type="button" data-save-preview>
+                Save Preview Preferences
+              </button>
+              <a class="btn btn-secondary btn-lg" href="dashboard.html">
+                Open Dashboard &rarr;
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/onboarding.js"></script>
+</body>
+</html>

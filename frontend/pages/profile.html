@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile &amp; Preferences — FRIDAY</title>
+  <meta name="description" content="Manage your personal profile, technology interests, AI preferences, and view reading activity.">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/reading.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+<body>
+  <!-- Global Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="FRIDAY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-eyes"><span></span><span></span></span>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">FRIDAY</span>
+          <span class="brand-tag">Your Personal AI Technology Companion</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="nav-menu" id="primary-nav" data-nav-menu>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="onboarding.html">Interests</a></li>
+            <li><a href="category.html">News Categories</a></li>
+            <li>
+              <a href="saved.html">
+                Saved Articles
+                <span class="count-pill" data-saved-count style="margin-left: 0.35rem;">0</span>
+              </a>
+            </li>
+            <li><a href="history.html">Chat History</a></li>
+          </ul>
+        </nav>
+
+        <div class="dashboard-header-controls">
+          <!-- Backend Connection Indicator -->
+          <div
+            class="backend-status-pill is-checking"
+            data-backend-indicator
+            role="status"
+            aria-live="polite"
+            title="Checking FRIDAY FastAPI backend status..."
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>API:</span>
+            <span class="backend-status-text">Checking...</span>
+          </div>
+
+          <div class="profile-menu-wrap">
+            <button
+              class="icon-pill-btn is-active"
+              type="button"
+              aria-expanded="false"
+              aria-controls="profile-dropdown"
+              data-profile-toggle
+            >
+              <span class="avatar-dot" data-profile-initials aria-hidden="true">AT</span>
+              <span data-profile-fullname>Profile</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="profile-dropdown" id="profile-dropdown" data-profile-dropdown>
+              <div class="profile-dropdown-head">
+                <div class="profile-dropdown-title" data-profile-fullname>Alex Taylor</div>
+                <div class="profile-dropdown-sub" data-profile-username>@alextaylor</div>
+              </div>
+              <a href="profile.html" class="is-active">My Profile &amp; Settings</a>
+              <a href="history.html">Conversation History</a>
+              <a href="saved.html">Saved Articles</a>
+              <a href="onboarding.html">Manage Interests &amp; Preferences</a>
+              <a href="login.html">Login Page</a>
+              <a href="register.html">Create Account Page</a>
+              <a href="../index.html">FRIDAY Landing Page</a>
+              <a href="login.html" data-logout-btn style="color: #dc2626; border-top: 1px solid var(--border-color); margin-top: 0.25rem;">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header Band -->
+    <section class="stage7-page-header">
+      <div class="container">
+        <div class="stage7-header-inner">
+          <div>
+            <h1 class="stage7-page-title">Profile &amp; Personalization</h1>
+            <p class="stage7-page-subtitle">Configure your technology profile, AI explanation styles, and view reading metrics.</p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="history.html" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <polyline points="3 3 3 8 8 8"></polyline>
+                <polyline points="12 7 12 12 15 15"></polyline>
+              </svg>
+              <span>Chat History</span>
+            </a>
+            <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="container">
+      <!-- Activity Metrics Grid -->
+      <section class="activity-metrics-grid" aria-label="Reading and conversation activity metrics">
+        <div class="activity-metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Articles Read</span>
+            <div class="metric-icon-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="metric-value" id="metric-read-count">0</div>
+          <div class="metric-detail">Tracked when you open an article</div>
+        </div>
+
+        <div class="activity-metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Saved Articles</span>
+            <div class="metric-icon-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="metric-value" id="metric-saved-count">0</div>
+          <div class="metric-detail">Bookmarked for later reading</div>
+        </div>
+
+        <div class="activity-metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">AI Conversations</span>
+            <div class="metric-icon-wrap" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="metric-value" id="metric-convo-count">2</div>
+          <div class="metric-detail">Discussions with FRIDAY companion</div>
+        </div>
+      </section>
+
+      <!-- Two-Column Layout -->
+      <div class="stage7-layout-grid">
+        <!-- Left Sidebar: Profile Card & Quick Navigation -->
+        <aside>
+          <div class="profile-card-sidebar">
+            <div class="profile-avatar-large" data-profile-initials aria-hidden="true">AT</div>
+            <h2 class="profile-name-main" data-profile-fullname>Alex Taylor</h2>
+            <div class="profile-username-tag" data-profile-username>@alextaylor</div>
+            <p class="profile-email-sub" data-profile-email>alex.taylor@example.com</p>
+
+            <nav class="profile-sidebar-nav" aria-label="Settings section jumps">
+              <a href="#profile-edit-section" class="profile-sidebar-link is-active">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Edit Profile</span>
+              </a>
+              <a href="#personalization-section" class="profile-sidebar-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>AI Personalization</span>
+              </a>
+              <a href="#activity-section" class="profile-sidebar-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span>Reading Activity</span>
+              </a>
+              <a href="history.html" class="profile-sidebar-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>All Conversations</span>
+              </a>
+              <a href="saved.html" class="profile-sidebar-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Saved Articles</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Right Main: Forms & Activity Tables -->
+        <div>
+          <!-- Section 1: Edit Profile -->
+          <section class="settings-section-card" id="profile-edit-section">
+            <div class="settings-section-head">
+              <h2 class="settings-section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Account &amp; Profile Details</span>
+              </h2>
+              <span class="badge" style="font-size: 0.75rem; background: var(--ice-blue); color: var(--aurora-blue); font-weight: 700; padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">Demo LocalStorage</span>
+            </div>
+
+            <div class="settings-alert-banner" id="profile-alert-banner" role="status"></div>
+
+            <form id="profile-edit-form">
+              <div class="settings-form-grid">
+                <div class="settings-field-group">
+                  <label class="settings-label" for="profile-first-name">First Name</label>
+                  <input class="settings-input" id="profile-first-name" type="text" required>
+                </div>
+                <div class="settings-field-group">
+                  <label class="settings-label" for="profile-last-name">Last Name</label>
+                  <input class="settings-input" id="profile-last-name" type="text" required>
+                </div>
+                <div class="settings-field-group">
+                  <label class="settings-label" for="profile-username">Username</label>
+                  <input class="settings-input" id="profile-username" type="text" required>
+                </div>
+                <div class="settings-field-group">
+                  <label class="settings-label" for="profile-email">Email Address</label>
+                  <input class="settings-input" id="profile-email" type="email" required>
+                </div>
+                <div class="settings-field-group" style="grid-column: 1 / -1;">
+                  <label class="settings-label" for="profile-role">Professional Focus / Headline</label>
+                  <input class="settings-input" id="profile-role" type="text">
+                </div>
+                <div class="settings-field-group" style="grid-column: 1 / -1;">
+                  <label class="settings-label" for="profile-bio">Bio &amp; Research Interests</label>
+                  <textarea class="settings-input" id="profile-bio" rows="3" style="resize: vertical;"></textarea>
+                </div>
+              </div>
+
+              <!-- Read-only Account Info -->
+              <div style="background: var(--cloud-white); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--midnight-navy); margin-bottom: 0.75rem;">Account Information</div>
+                <div class="settings-form-grid" style="margin-bottom: 0;">
+                  <div class="settings-field-group">
+                    <label class="settings-label" for="profile-joined">Member Since</label>
+                    <input class="settings-input" id="profile-joined" type="text" readonly>
+                  </div>
+                  <div class="settings-field-group">
+                    <label class="settings-label" for="profile-tier">Access Tier</label>
+                    <input class="settings-input" id="profile-tier" type="text" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" type="submit">Save Profile Changes</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Section 2: AI Personalization & Preferences -->
+          <section class="settings-section-card" id="personalization-section">
+            <div class="settings-section-head">
+              <h2 class="settings-section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>AI Personalization &amp; News Settings</span>
+              </h2>
+            </div>
+
+            <div class="settings-alert-banner" id="prefs-alert-banner" role="status"></div>
+
+            <form id="preferences-edit-form">
+              <!-- Tech Interests Selection -->
+              <div style="margin-bottom: 1.5rem;">
+                <label class="settings-label" style="display: block; margin-bottom: 0.5rem;">
+                  Technology Domains of Interest
+                </label>
+                <div class="settings-interests-grid" id="profile-interests-grid">
+                  <!-- Dynamically populated from newsApi.CATEGORIES -->
+                </div>
+              </div>
+
+              <!-- Personalization Dropdowns -->
+              <div class="settings-form-grid">
+                <div class="settings-field-group">
+                  <label class="settings-label" for="pref-explanation-style">Explanation Style</label>
+                  <select class="settings-select" id="pref-explanation-style">
+                    <option value="Executive Brief">Executive Brief (High-level &amp; impact focused)</option>
+                    <option value="Balanced" selected>Balanced (Standard technical explanation)</option>
+                    <option value="Deep Technical">Deep Technical (Architecture &amp; engineering depth)</option>
+                    <option value="ELI5 / Beginner">Simple &amp; Beginner Friendly</option>
+                  </select>
+                </div>
+
+                <div class="settings-field-group">
+                  <label class="settings-label" for="pref-explanation-depth">Explanation Depth</label>
+                  <select class="settings-select" id="pref-explanation-depth">
+                    <option value="Concise">Concise (1-2 sentences)</option>
+                    <option value="Intermediate" selected>Intermediate (1 paragraph with key bullets)</option>
+                    <option value="Comprehensive">Comprehensive (Detailed architectural breakdown)</option>
+                  </select>
+                </div>
+
+                <div class="settings-field-group">
+                  <label class="settings-label" for="pref-briefing-cadence">Daily Briefing Cadence</label>
+                  <select class="settings-select" id="pref-briefing-cadence">
+                    <option value="Morning Briefing" selected>Morning Briefing (08:00 AM)</option>
+                    <option value="Evening Digest">Evening Digest (06:00 PM)</option>
+                    <option value="Breaking Announcements">Breaking Announcements Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Toggles: Recommendations, Voice, Notifications -->
+              <div style="margin: 1.25rem 0;">
+                <div class="settings-toggle-row">
+                  <div>
+                    <div class="toggle-info-title">Personalized Recommendations</div>
+                    <div class="toggle-info-desc">Suggest stories on your dashboard matching your reading activity.</div>
+                  </div>
+                  <input type="checkbox" id="pref-recommendations" checked style="width: 18px; height: 18px; accent-color: var(--aurora-blue);">
+                </div>
+
+                <div class="settings-toggle-row">
+                  <div>
+                    <div class="toggle-info-title">Voice Responses Aloud</div>
+                    <div class="toggle-info-desc">Automatically play assistant answers using browser speech synthesis.</div>
+                  </div>
+                  <input type="checkbox" id="pref-voice" checked style="width: 18px; height: 18px; accent-color: var(--aurora-blue);">
+                </div>
+
+                <div class="settings-toggle-row">
+                  <div>
+                    <div class="toggle-info-title">Technology Notifications</div>
+                    <div class="toggle-info-desc">Highlight major industry announcements and chip architecture milestones.</div>
+                  </div>
+                  <input type="checkbox" id="pref-notifications" checked style="width: 18px; height: 18px; accent-color: var(--aurora-blue);">
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" type="submit">Update Preferences</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Section 3: Reading Activity Dashboard -->
+          <section class="settings-section-card" id="activity-section">
+            <div class="settings-section-head">
+              <h2 class="settings-section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span>Recent Reading Activity</span>
+              </h2>
+              <span class="badge" style="font-size: 0.75rem; background: var(--cloud-white); border: 1px solid var(--border-color); color: var(--text-muted); padding: 0.2rem 0.5rem; border-radius: var(--radius-full);">Visits tracked on article open</span>
+            </div>
+
+            <!-- Table of recent reads -->
+            <div class="activity-table-wrap" id="activity-table-wrap">
+              <table class="activity-table">
+                <thead>
+                  <tr>
+                    <th>Article Headline</th>
+                    <th>Category</th>
+                    <th>Publisher</th>
+                    <th>Read Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-reads-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty State when no reads yet -->
+            <div class="stage7-empty-state" id="activity-empty-state" hidden>
+              <div class="stage7-empty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <h3 class="stage7-empty-title">No Reading Activity Yet</h3>
+              <p class="stage7-empty-desc">When you click and read full technology articles, your reading history and analytics will appear here automatically.</p>
+              <a href="dashboard.html" class="btn btn-primary">Explore Stories on Dashboard</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand-title">FRIDAY</div>
+        <p class="footer-disclaimer">Your Personal AI Technology Companion &bull; Profile &amp; Settings</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 FRIDAY</span>
+        <span>&bull;</span>
+        <a href="dashboard.html">Dashboard</a>
+        <span>&bull;</span>
+        <a href="history.html">Chat History</a>
+        <span>&bull;</span>
+        <a href="saved.html">Saved Articles</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/news-data.js"></script>
+  <script src="../js/chatbot.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

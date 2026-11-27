@@ -1,0 +1,448 @@
+/* ==========================================================================
+   FRIDAY Landing Page Styles
+   ========================================================================== */
+
+/* Hero Section */
+.hero {
+  padding-block: var(--space-16) var(--space-20);
+  background: linear-gradient(180deg, var(--color-ice-blue) 0%, var(--color-cloud-white) 100%);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-midnight-navy);
+}
+
+.hero-title-accent {
+  color: var(--color-aurora-blue);
+}
+
+.hero-description {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  max-width: 54ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding: 0;
+  margin: var(--space-2) 0 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.hero-highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero-highlights .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-cyan-glow);
+}
+
+/* Mascot Showcase Card */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.mascot-card {
+  width: 100%;
+  max-width: 410px;
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+}
+
+.mascot-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.mascot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-midnight-navy);
+}
+
+.mascot-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-cyan-glow);
+}
+
+.mascot-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-aurora-blue);
+  background-color: var(--color-ice-blue);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.mascot-stage {
+  margin-block: var(--space-5);
+  background-color: var(--color-ice-blue);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4) var(--space-3);
+  display: flex;
+  justify-content: center;
+}
+
+.mascot-stage img {
+  width: 220px;
+  height: auto;
+}
+
+.mascot-caption {
+  background-color: var(--color-cloud-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.mascot-caption-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-aurora-blue);
+  margin-bottom: var(--space-1);
+}
+
+.mascot-caption p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* Shared Section Layout */
+.section {
+  padding-block: var(--space-20);
+}
+
+.section-ice {
+  background-color: var(--color-ice-blue);
+  border-block: 1px solid var(--color-border-subtle);
+}
+
+.section-header {
+  max-width: 660px;
+  margin-bottom: var(--space-12);
+}
+
+.section-header h2 {
+  margin: var(--space-4) 0 var(--space-3);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-midnight-navy);
+}
+
+.section-header p {
+  margin: 0;
+  font-size: 1.03rem;
+  color: var(--color-text-secondary);
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.feature-card {
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-ice-blue);
+  color: var(--color-aurora-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-midnight-navy);
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.96rem;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.feature-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background-color: var(--color-cloud-white);
+  border: 1px solid var(--color-border-subtle);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+/* How FRIDAY Works */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.step-card {
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-aurora-blue);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-card h3 {
+  margin: var(--space-1) 0 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--color-midnight-navy);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+}
+
+/* About FRIDAY Section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.about-copy h2 {
+  margin: var(--space-4) 0 var(--space-4);
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-midnight-navy);
+}
+
+.about-copy p {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: 1.02rem;
+}
+
+.about-pillars {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.pillar-item {
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.pillar-accent {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-aurora-blue);
+  margin-top: 0.45rem;
+  flex-shrink: 0;
+}
+
+.pillar-accent.indigo {
+  background-color: var(--color-soft-indigo);
+}
+
+.pillar-accent.cyan {
+  background-color: var(--color-cyan-glow);
+}
+
+.pillar-item h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-midnight-navy);
+}
+
+.pillar-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+/* Bottom CTA Band */
+.cta-band {
+  padding-block: var(--space-16);
+}
+
+.cta-box {
+  background-color: var(--color-ice-blue);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-12) var(--space-10);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.cta-box h2 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  color: var(--color-midnight-navy);
+}
+
+.cta-box p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  max-width: 52ch;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: var(--space-10) var(--space-12);
+  }
+
+  .section {
+    padding-block: var(--space-12);
+  }
+
+  .features-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .cta-box {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .cta-actions {
+    width: 100%;
+  }
+
+  .cta-actions .btn {
+    width: 100%;
+  }
+}

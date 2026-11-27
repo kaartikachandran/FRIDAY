@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="Demo Cloud and Software Illustration">
+  <rect width="640" height="360" fill="#EAF3FF"/>
+  <rect x="108" y="66" width="424" height="228" rx="22" fill="#FFFFFF" stroke="#C6D6EC" stroke-width="2"/>
+  <path d="M236 214 H410 C435 214 454 195 454 171 C454 149 437 131 416 128 C407 100 381 82 350 82 C315 82 286 107 281 141 C275 139 269 138 262 138 C234 138 212 160 212 188 C212 202 223 214 236 214 Z" fill="#EAF3FF" stroke="#2479E8" stroke-width="3"/>
+  <rect x="242" y="236" width="156" height="24" rx="12" fill="#172B49"/>
+  <circle cx="262" cy="248" r="5" fill="#35C6D8"/>
+  <rect x="278" y="245" width="96" height="6" rx="3" fill="#8B9FEA"/>
+</svg>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News Dashboard — FRIDAY</title>
+  <meta name="description" content="FRIDAY personalized technology news dashboard with editorial demo cards, category navigation, and live search.">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="FRIDAY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-eyes"><span></span><span></span></span>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">FRIDAY</span>
+          <span class="brand-tag">Your Personal AI Technology Companion</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="nav-menu" id="primary-nav" data-nav-menu>
+        <nav aria-label="Dashboard navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+            <li><a href="onboarding.html">Interests</a></li>
+            <li><a href="category.html">News Categories</a></li>
+            <li>
+              <a href="saved.html">
+                Saved Articles
+                <span class="count-pill" data-saved-count style="margin-left: 0.35rem;">0</span>
+              </a>
+            </li>
+            <li><a href="history.html">Chat History</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+        </nav>
+
+        <div class="dashboard-header-controls">
+          <!-- Backend Connection Indicator -->
+          <div
+            class="backend-status-pill is-checking"
+            data-backend-indicator
+            role="status"
+            aria-live="polite"
+            title="Checking FRIDAY FastAPI backend status..."
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>API:</span>
+            <span class="backend-status-text">Checking...</span>
+          </div>
+
+          <button class="icon-pill-btn" type="button" data-notifications-preview aria-label="Notifications preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+            </svg>
+            <span>Notifications</span>
+          </button>
+
+          <div class="profile-menu-wrap">
+            <button
+              class="icon-pill-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="profile-dropdown"
+              data-profile-toggle
+            >
+              <span class="avatar-dot" aria-hidden="true">F</span>
+              <span>Profile</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="profile-dropdown" id="profile-dropdown" data-profile-dropdown>
+              <div class="profile-dropdown-head">
+                <div class="profile-dropdown-title">Alex Taylor</div>
+                <div class="profile-dropdown-sub">@alextaylor &bull; Technology Companion</div>
+              </div>
+              <a href="profile.html">My Profile &amp; Settings</a>
+              <a href="history.html">Conversation History</a>
+              <a href="saved.html">Saved Articles</a>
+              <a href="onboarding.html">Manage Interests &amp; Preferences</a>
+              <a href="login.html">Login Page</a>
+              <a href="register.html">Create Account Page</a>
+              <a href="../index.html">FRIDAY Landing Page</a>
+              <a href="login.html" data-logout-btn style="color: #dc2626; border-top: 1px solid var(--border-color); margin-top: 0.25rem;">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Welcome & Daily Briefing Band -->
+    <section class="dashboard-hero-band" aria-label="Personalized technology workspace">
+      <div class="container">
+        <div class="dashboard-top-grid">
+          <!-- Personalized Welcome & Search -->
+          <div class="welcome-panel">
+            <div>
+              <div class="welcome-meta-row">
+                <span class="section-eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  Personal Tech Workspace
+                </span>
+                <span class="greeting-tag" id="greeting-time-label">Personalized Briefing</span>
+              </div>
+
+              <h1>Your world of technology, intelligently connected.</h1>
+              <p class="hero-lead">
+                Explore the latest breakthroughs, understand what&rsquo;s changing, and stay ahead with FRIDAY.
+              </p>
+
+              <div class="welcome-interests-bar" id="active-interests-pills"></div>
+            </div>
+
+            <form class="search-bar" id="dashboard-search-form" role="search">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label class="sr-only" for="dashboard-search">Search technology news</label>
+              <input
+                class="search-input"
+                id="dashboard-search"
+                type="search"
+                placeholder="Search AI, semiconductors, cloud, cybersecurity, or publishers..."
+                autocomplete="off"
+              >
+              <button class="search-clear-btn" type="button" id="search-clear-btn" hidden>Clear</button>
+              <button class="btn btn-primary" type="submit" style="padding: 0.56rem 1.15rem; font-size: 0.87rem;">
+                Search
+              </button>
+            </form>
+          </div>
+
+          <!-- Premium Daily Briefing + FRIDAY Robot Showcase -->
+          <aside class="briefing-card" aria-label="Daily Technology Briefing">
+            <div class="briefing-stage">
+              <div class="briefing-stage-copy">
+                <span class="briefing-mode-pill">
+                  <span class="briefing-mode-dot" aria-hidden="true"></span>
+                  <span id="briefing-cadence-badge">Morning Briefing</span>
+                </span>
+                <h2 class="briefing-title">FRIDAY Daily Briefing</h2>
+                <div class="briefing-sub" id="briefing-cadence-label">Morning Briefing &bull; Balanced Style</div>
+              </div>
+              <div class="briefing-mascot-frame">
+                <img
+                  src="../assets/friday-mascot.svg"
+                  alt="FRIDAY robot mascot with white and silver shell, glossy dark visor, and glowing cyan eyes"
+                  width="68"
+                  height="72"
+                >
+              </div>
+            </div>
+
+            <div class="briefing-body">
+              <p class="briefing-summary" id="briefing-summary-text">
+                FRIDAY synthesizes verified technology developments from global research labs, engineering newsrooms, and authorized publications.
+              </p>
+
+              <div class="briefing-demo-note" role="note">
+                <span class="demo-badge" style="background: #2479E8;">
+                  <span class="demo-badge-dot" style="background: #60A5FA;" aria-hidden="true"></span>
+                  AI Intelligence
+                </span>
+                <span>Continuously updated across AI, semiconductors, cybersecurity, and cloud.</span>
+              </div>
+
+              <div class="briefing-meta">
+                <span id="briefing-match-count">Real-time technology news active</span>
+                <button class="briefing-ask-btn" type="button" data-chatbot-preview>
+                  Ask FRIDAY &rarr;
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial News Workspace -->
+    <section class="dashboard-workspace">
+      <div class="container">
+        <!-- Section A: Top Genuine Breaking News Band -->
+        <div class="breaking-news-band" id="breaking-news-band" style="display: none;">
+          <div class="breaking-badge">
+            <span class="breaking-pulse-dot" aria-hidden="true"></span>
+            <span>Breaking</span>
+          </div>
+          <div class="breaking-content">
+            <div class="breaking-meta">
+              <span id="breaking-publisher">Verified Publisher</span>
+              <span>&bull;</span>
+              <span id="breaking-time">Recently</span>
+              <span>&bull;</span>
+              <span id="breaking-category" style="color: #60A5FA; font-weight: 700;">Tech Breakthrough</span>
+            </div>
+            <a class="breaking-headline" id="breaking-headline-link" href="#">
+              Loading top global breaking technology development...
+            </a>
+          </div>
+          <div class="breaking-thumb-frame" id="breaking-thumb-frame">
+            <img id="breaking-thumb" src="" alt="Breaking Story Visual" loading="lazy">
+          </div>
+        </div>
+
+        <!-- Section E: Technology Domain Navigation -->
+        <section class="category-nav-wrap" id="category-section" aria-label="News categories">
+          <div class="category-nav-label">Explore by Technology Domain</div>
+          <div class="category-pills" id="category-pills" role="tablist" aria-label="Filter articles by category"></div>
+        </section>
+
+        <!-- Section G: Company-Based News Discovery Shelf -->
+        <section class="company-discovery-section" aria-label="Company-based news discovery">
+          <div class="company-discovery-label">
+            <span>Global Company &amp; Ecosystem Coverage</span>
+            <span style="font-weight: 500; font-size: 0.72rem; text-transform: none; color: var(--color-text-muted);">Dynamic database detection</span>
+          </div>
+          <div class="company-pills" id="company-pills" role="tablist" aria-label="Filter articles by company"></div>
+        </section>
+
+        <!-- Inline Notice -->
+        <div class="dashboard-notice" id="dashboard-notice" role="status" aria-live="polite">
+          <span id="dashboard-notice-text"></span>
+          <button class="notice-dismiss" type="button" id="dismiss-notice">Dismiss</button>
+        </div>
+
+        <!-- Feed & Sidebar -->
+        <div class="dashboard-layout">
+          <section aria-labelledby="feed-heading">
+            <!-- Editorial Control Bar: Views & Live Counter -->
+            <div class="editorial-controls-bar">
+              <div class="view-tabs" role="tablist" aria-label="News feed ranking view">
+                <button class="view-tab-btn is-active" id="view-top-btn" type="button" data-view="top">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                  <span>Top Stories</span>
+                </button>
+                <button class="view-tab-btn" id="view-latest-btn" type="button" data-view="latest">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>Latest News</span>
+                </button>
+              </div>
+
+              <span class="feed-count" id="feed-count">Showing 0 articles</span>
+            </div>
+
+            <div class="feed-header" style="margin-bottom: var(--space-4); border-bottom: none; padding-bottom: 0;">
+              <h2 id="feed-heading">Top Technology Headlines &amp; Bulletins</h2>
+            </div>
+
+            <!-- Section B: High-Density Horizontal Bulletins List -->
+            <div class="news-bulletins-container" id="news-bulletins-list" role="feed"></div>
+
+            <!-- Section F: Pagination / Load More Controls -->
+            <div class="load-more-section" id="load-more-section">
+              <button class="btn-load-more" id="btn-load-more" type="button">
+                <span>Load More Technology Bulletins</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="load-more-status" id="load-more-status">Showing 0 of 0 articles</div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-feed-state" id="empty-feed-state">
+              <h3>No matching technology articles found</h3>
+              <p>Try clearing active filters, switching to all categories, or searching another technology topic.</p>
+              <button class="btn btn-primary" type="button" id="reset-filters-btn">
+                Reset All Filters
+              </button>
+            </div>
+          </section>
+
+          <aside class="dashboard-sidebar" aria-label="Dashboard highlights">
+            <!-- Section C: Trending Technology Topics -->
+            <div class="sidebar-card">
+              <h3>Trending Technology</h3>
+              <div class="topic-chips" id="trending-topics"></div>
+            </div>
+
+            <!-- Top Technology Highlights -->
+            <div class="sidebar-card">
+              <h3>Top Industry Highlights</h3>
+              <ul class="top-stories-list" id="top-stories-list"></ul>
+            </div>
+
+            <!-- Source Coverage & Health Card -->
+            <div class="sidebar-card" style="font-size: 0.85rem;">
+              <h3 style="margin-bottom: 0.5rem;">Verified Source Network</h3>
+              <p style="color: var(--color-text-secondary); margin-bottom: 0.75rem; font-size: 0.82rem; line-height: 1.45;">
+                Continuously collecting real updates across The Verge, TechCrunch, Ars Technica, Wired, BleepingComputer, Tom&rsquo;s Hardware, SiliconAngle, Google News, and Hacker News.
+              </p>
+              <div style="display: flex; align-items: center; gap: 0.4rem; font-weight: 700; color: #16A34A; font-size: 0.8rem;">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #16A34A;"></span>
+                <span>Real-Time Source Pipeline Active</span>
+              </div>
+            </div>
+
+            <!-- FRIDAY AI Companion Card -->
+            <div class="sidebar-card ask-friday-card">
+              <div class="ask-friday-head">
+                <img
+                  src="../assets/friday-mascot.svg"
+                  alt="FRIDAY robot mascot"
+                  width="38"
+                  height="40"
+                >
+                <h3>FRIDAY AI Companion</h3>
+              </div>
+              <p>
+                Discuss any technology bulletin, request technical explanations, or listen to voice summaries with FRIDAY.
+              </p>
+              <button class="btn btn-primary btn-full" type="button" data-chatbot-preview>
+                Open FRIDAY Assistant
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/news-data.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/chatbot.js"></script>
+</body>
+</html>

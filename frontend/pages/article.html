@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read Article — FRIDAY</title>
+  <meta name="description" content="Dedicated FRIDAY article reading view with key highlights, why this matters, and a beginner-friendly explanation.">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/reading.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="FRIDAY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-eyes"><span></span><span></span></span>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">FRIDAY</span>
+          <span class="brand-tag">Your Personal AI Technology Companion</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="nav-menu" id="primary-nav" data-nav-menu>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="onboarding.html">Interests</a></li>
+            <li><a href="category.html">News Categories</a></li>
+            <li>
+              <a href="saved.html">
+                Saved Articles
+                <span class="count-pill" data-saved-count style="margin-left: 0.35rem;">0</span>
+              </a>
+            </li>
+            <li><a href="history.html">Chat History</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+        </nav>
+
+        <div class="dashboard-header-controls">
+          <div class="profile-menu-wrap">
+            <button
+              class="icon-pill-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="profile-dropdown"
+              data-profile-toggle
+            >
+              <span class="avatar-dot" aria-hidden="true">AT</span>
+              <span>Profile</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="profile-dropdown" id="profile-dropdown" data-profile-dropdown>
+              <div class="profile-dropdown-head">
+                <div class="profile-dropdown-title">Alex Taylor</div>
+                <div class="profile-dropdown-sub">@alextaylor &bull; Technology Companion</div>
+              </div>
+              <a href="profile.html">My Profile &amp; Settings</a>
+              <a href="history.html">Conversation History</a>
+              <a href="saved.html">Saved Articles</a>
+              <a href="login.html">Login Page</a>
+              <a href="../index.html">FRIDAY Landing Page</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="reading-band">
+      <div class="container article-shell">
+        <div class="breadcrumb-bar">
+          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <a href="category.html" id="breadcrumb-category-link">Category</a>
+            <span aria-hidden="true">/</span>
+            <span>Article Detail</span>
+          </nav>
+
+          <a class="back-link-btn" href="dashboard.html">
+            &larr; Back to News
+          </a>
+        </div>
+
+        <div class="article-not-found" id="article-not-found">
+          <h1>Article not found</h1>
+          <p>The requested article could not be located in the FRIDAY database.</p>
+          <a class="btn btn-primary" href="dashboard.html" style="margin-top: 1.25rem;">
+            Return to Dashboard
+          </a>
+        </div>
+
+        <header class="article-header-card" id="article-header-card">
+          <div class="article-meta-row">
+            <span class="demo-badge" style="background: #2479E8;">
+              <span class="demo-badge-dot" style="background: #60A5FA;" aria-hidden="true"></span>
+              Verified Coverage
+            </span>
+            <a class="news-category-badge" id="article-category-link" href="category.html">Category</a>
+            <span class="article-meta-text" id="article-date">Recent</span>
+            <span class="article-meta-text" id="article-read-time"></span>
+          </div>
+
+          <h1 class="article-headline" id="article-headline">Loading technology article...</h1>
+
+          <div class="article-action-bar">
+            <div class="article-publisher-block">
+              <span class="article-publisher-name" id="article-publisher">Verified Publisher</span>
+              <span class="article-publisher-note">External reporting from authorized technology newsroom</span>
+            </div>
+
+            <div class="article-buttons">
+              <button class="btn btn-secondary btn-save" type="button" id="article-save-btn" aria-pressed="false">
+                Save article
+              </button>
+              <button class="btn btn-secondary" type="button" id="ai-summarize-btn" title="Generate AI Summary">
+                AI Summarize
+              </button>
+              <button class="btn btn-primary" type="button" id="discuss-friday-btn">
+                Discuss with FRIDAY
+              </button>
+            </div>
+          </div>
+        </header>
+      </div>
+    </section>
+
+    <section class="reading-main" id="article-body-section">
+      <div class="container article-shell">
+        <div class="dashboard-notice" id="article-notice" role="status" aria-live="polite">
+          <span id="article-notice-text"></span>
+          <button class="notice-dismiss" type="button" id="article-notice-dismiss">Dismiss</button>
+        </div>
+
+        <figure class="article-hero-figure">
+          <img id="article-hero-img" src="../assets/tech-placeholder.svg" alt="Article visual">
+        </figure>
+
+        <div class="article-sections">
+          <article class="reading-card">
+            <div class="reading-card-eyebrow">Detailed Overview (150–250 Words)</div>
+            <h2>Analytical Summary</h2>
+            <div id="article-summary" class="overview-structured-prose"></div>
+          </article>
+
+          <article class="reading-card full-report-card" id="article-full-report-card">
+            <div class="reading-card-eyebrow">Comprehensive Technology Report (400–700 Words)</div>
+            <h2>Editorial Deep Dive & Industry Analysis</h2>
+            <div class="full-report-prose" id="article-full-report"></div>
+          </article>
+
+          <article class="reading-card">
+            <div class="reading-card-eyebrow">Key Highlights</div>
+            <h2>What to know at a glance</h2>
+            <ul class="highlights-list" id="article-highlights"></ul>
+          </article>
+
+          <article class="reading-card matters-card">
+            <div class="reading-card-eyebrow">Industry Context</div>
+            <h2>Why this matters</h2>
+            <p id="article-why-matters"></p>
+          </article>
+
+          <article class="reading-card beginner-card">
+            <div class="beginner-header">
+              <div class="beginner-mascot">
+                <img
+                  src="../assets/friday-mascot.svg"
+                  alt="FRIDAY robot mascot"
+                  width="46"
+                  height="49"
+                >
+              </div>
+              <div>
+                <div class="reading-card-eyebrow" style="margin-bottom: 0;">FRIDAY Plain-Language Mode</div>
+                <h2>Simple explanation for beginners</h2>
+              </div>
+            </div>
+            <p id="article-simple-explanation"></p>
+          </article>
+
+          <article class="reading-card source-card">
+            <div>
+              <div class="reading-card-eyebrow">Source Attribution</div>
+              <h2 id="source-publisher-heading">Verified Publisher</h2>
+              <p id="source-attribution-note">
+                Verified reporting from official technology newsroom feeds. Click below to view the original full article on the publisher's website.
+              </p>
+            </div>
+            <div id="source-link-container"></div>
+          </article>
+        </div>
+
+        <section class="related-section" id="related-section" aria-label="Related articles">
+          <h2>More Stories in <span id="related-category-name">this Category</span></h2>
+          <div class="news-grid" id="related-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/news-data.js"></script>
+  <script src="../js/article.js"></script>
+  <script src="../js/chatbot.js"></script>
+</body>
+</html>

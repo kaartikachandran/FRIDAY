@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Articles — FRIDAY</title>
+  <meta name="description" content="Manage and read your saved FRIDAY demo technology articles.">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/reading.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="FRIDAY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-eyes"><span></span><span></span></span>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">FRIDAY</span>
+          <span class="brand-tag">Your Personal AI Technology Companion</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="nav-menu" id="primary-nav" data-nav-menu>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="onboarding.html">Interests</a></li>
+            <li><a href="category.html">News Categories</a></li>
+            <li>
+              <a href="saved.html" aria-current="page">
+                Saved Articles
+                <span class="count-pill" data-saved-count style="margin-left: 0.35rem;">0</span>
+              </a>
+            </li>
+            <li><a href="history.html">Chat History</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+        </nav>
+
+        <div class="dashboard-header-controls">
+          <div class="profile-menu-wrap">
+            <button
+              class="icon-pill-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="profile-dropdown"
+              data-profile-toggle
+            >
+              <span class="avatar-dot" aria-hidden="true">AT</span>
+              <span>Profile</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="profile-dropdown" id="profile-dropdown" data-profile-dropdown>
+              <div class="profile-dropdown-head">
+                <div class="profile-dropdown-title">Alex Taylor</div>
+                <div class="profile-dropdown-sub">@alextaylor &bull; Technology Companion</div>
+              </div>
+              <a href="profile.html">My Profile &amp; Settings</a>
+              <a href="history.html">Conversation History</a>
+              <a href="saved.html">Saved Articles</a>
+              <a href="login.html">Login Page</a>
+              <a href="../index.html">FRIDAY Landing Page</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="reading-band">
+      <div class="container">
+        <div class="breadcrumb-bar">
+          <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span aria-hidden="true">/</span>
+            <span>Saved Articles</span>
+          </nav>
+
+          <a class="back-link-btn" href="dashboard.html">
+            &larr; Back to Dashboard
+          </a>
+        </div>
+
+        <div class="page-hero-card">
+          <div>
+            <div class="article-meta-row">
+              <span class="demo-badge" style="background: #2479E8;">
+                <span class="demo-badge-dot" style="background: #60A5FA;" aria-hidden="true"></span>
+                Saved Collection
+              </span>
+                <span class="demo-badge-dot" aria-hidden="true"></span>
+                Demo Reading List
+              </span>
+              <span class="section-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Saved Library
+              </span>
+            </div>
+            <h1>Your Saved Articles</h1>
+            <p>
+              Demo articles you bookmark across the dashboard, category views, and article pages are preserved in your browser so you can revisit them anytime.
+            </p>
+          </div>
+
+          <a class="btn btn-primary" href="dashboard.html">
+            Browse More Demo News
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading-main">
+      <div class="container">
+        <div class="saved-toolbar" id="saved-toolbar">
+          <span class="feed-count" id="saved-summary-count">0 saved articles</span>
+          <button class="btn btn-secondary" type="button" id="clear-all-saved-btn" hidden>
+            Clear All Saved
+          </button>
+        </div>
+
+        <div class="news-grid" id="saved-news-grid"></div>
+
+        <div class="saved-empty-card" id="saved-empty-state">
+          <img
+            src="../assets/friday-mascot.svg"
+            alt="FRIDAY robot mascot"
+            width="96"
+            height="102"
+          >
+          <h2>No saved articles yet</h2>
+          <p>
+            Click <strong>Save</strong> on any demo article in the Dashboard, Category views, or Article Detail page and it will appear right here—even after refreshing.
+          </p>
+          <a class="btn btn-primary btn-lg" href="dashboard.html">
+            Explore Demo Articles
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/news-data.js"></script>
+  <script src="../js/saved.js"></script>
+  <script src="../js/chatbot.js"></script>
+</body>
+</html>

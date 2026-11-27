@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="Demo Cybersecurity Illustration">
+  <rect width="640" height="360" fill="#EAF3FF"/>
+  <circle cx="320" cy="180" r="132" fill="#2479E8" fill-opacity="0.07"/>
+  <path d="M320 68 L424 110 V184 C424 246 378 286 320 306 C262 286 216 246 216 184 V110 L320 68 Z" fill="#FFFFFF" stroke="#2479E8" stroke-width="3"/>
+  <path d="M320 96 L396 127 V182 C396 229 362 260 320 276 C278 260 244 229 244 182 V127 L320 96 Z" fill="#172B49"/>
+  <path d="M292 184 L312 204 L352 162" stroke="#35C6D8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

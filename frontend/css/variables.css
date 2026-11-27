@@ -1,0 +1,71 @@
+/* ==========================================================================
+   FRIDAY 2.0 Design Tokens — Aurora Blue Editorial & AI System
+   ========================================================================== */
+
+:root {
+  /* Official Aurora Blue Color Palette */
+  --color-aurora-blue: #2479E8;
+  --color-aurora-blue-hover: #1B64C7;
+  --color-aurora-blue-active: #1552A6;
+  --color-ice-blue: #EAF3FF;
+  --color-cloud-white: #F8FAFD;
+  --color-midnight-navy: #172B49;
+  --color-soft-indigo: #8B9FEA;
+  --color-cyan-glow: #35C6D8;
+
+  /* Supporting Neutral, Editorial & Glass Tokens */
+  --color-surface-white: #FFFFFF;
+  --color-surface-tinted: #F3F7FD;
+  --color-navy-deep: #0F1E36;
+  --color-text-primary: #172B49;
+  --color-text-secondary: #435775;
+  --color-text-muted: #6A7E9B;
+  --color-border-subtle: #E1EAF6;
+  --color-border-strong: #C2D2EA;
+  --color-glass-surface: rgba(255, 255, 255, 0.84);
+  --color-glass-border: rgba(255, 255, 255, 0.72);
+
+  --color-error: #C93345;
+  --color-error-bg: #FDF1F2;
+  --color-error-border: #F2BFC5;
+
+  --color-info: #1B64C7;
+  --color-info-bg: #EAF3FF;
+  --color-info-border: #B5D2FA;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 9999px;
+
+  /* Restrained Multi-Layered Elevation */
+  --shadow-xs: 0 1px 2px rgba(23, 43, 73, 0.04);
+  --shadow-sm: 0 4px 16px rgba(23, 43, 73, 0.05), 0 1px 3px rgba(23, 43, 73, 0.04);
+  --shadow-md: 0 14px 36px rgba(23, 43, 73, 0.08), 0 2px 6px rgba(23, 43, 73, 0.04);
+  --shadow-lg: 0 22px 48px rgba(23, 43, 73, 0.1), 0 4px 12px rgba(36, 121, 232, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(36, 121, 232, 0.2);
+
+  /* Layout & Motion */
+  --container-max: 1200px;
+  --nav-height: 74px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.6, 0.3, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.6, 0.3, 1);
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat History — FRIDAY</title>
+  <meta name="description" content="View, search, rename, and manage your AI discussions and conversation threads with FRIDAY.">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/reading.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="stylesheet" href="../css/chatbot.css">
+</head>
+<body>
+  <!-- Global Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="FRIDAY Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-eyes"><span></span><span></span></span>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">FRIDAY</span>
+          <span class="brand-tag">Your Personal AI Technology Companion</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="nav-menu" id="primary-nav" data-nav-menu>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="onboarding.html">Interests</a></li>
+            <li><a href="category.html">News Categories</a></li>
+            <li>
+              <a href="saved.html">
+                Saved Articles
+                <span class="count-pill" data-saved-count style="margin-left: 0.35rem;">0</span>
+              </a>
+            </li>
+            <li><a href="history.html" aria-current="page">Chat History</a></li>
+          </ul>
+        </nav>
+
+        <div class="dashboard-header-controls">
+          <div class="profile-menu-wrap">
+            <button
+              class="icon-pill-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="profile-dropdown"
+              data-profile-toggle
+            >
+              <span class="avatar-dot" aria-hidden="true">AT</span>
+              <span>Profile</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="profile-dropdown" id="profile-dropdown" data-profile-dropdown>
+              <div class="profile-dropdown-head">
+                <div class="profile-dropdown-title">Alex Taylor</div>
+                <div class="profile-dropdown-sub">@alextaylor</div>
+              </div>
+              <a href="profile.html">My Profile &amp; Settings</a>
+              <a href="history.html" class="is-active">Conversation History</a>
+              <a href="saved.html">Saved Articles</a>
+              <a href="onboarding.html">Manage Interests &amp; Preferences</a>
+              <a href="login.html">Login Page</a>
+              <a href="register.html">Create Account Page</a>
+              <a href="../index.html">FRIDAY Landing Page</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header Band -->
+    <section class="stage7-page-header">
+      <div class="container">
+        <div class="stage7-header-inner">
+          <div>
+            <h1 class="stage7-page-title">Conversation History</h1>
+            <p class="stage7-page-subtitle">Revisit, continue, search, or rename your AI companion discussions and article deep-dives.</p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="create-new-chat-btn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>New Conversation</span>
+            </button>
+            <a href="profile.html" class="btn btn-secondary">Profile &amp; Settings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="container" style="max-width: 900px; margin-bottom: 3.5rem;">
+      <!-- Search & Count Toolbar -->
+      <div class="chat-history-toolbar">
+        <div class="history-search-wrap">
+          <svg class="history-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            class="history-search-input"
+            id="convo-search-input"
+            type="search"
+            placeholder="Search conversations by title or topic..."
+            aria-label="Search conversation history"
+          >
+        </div>
+        <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted);">
+          Total Threads: <span id="convo-total-count" style="color: var(--midnight-navy);">0</span>
+        </div>
+      </div>
+
+      <!-- Conversations List -->
+      <section class="history-conversations-list" id="conversations-list" aria-label="FRIDAY conversation threads">
+        <!-- Rendered dynamically -->
+      </section>
+
+      <!-- Empty State -->
+      <div class="stage7-empty-state" id="history-empty-state" hidden>
+        <div class="stage7-empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <h3 class="stage7-empty-title">No Chat History Found</h3>
+        <p class="stage7-empty-desc">You haven't had any discussions with FRIDAY yet or no threads matched your query.</p>
+        <button class="btn btn-primary" type="button" onclick="window.FRIDAY_CHATBOT && (window.FRIDAY_CHATBOT.newChat(), window.FRIDAY_CHATBOT.open())">
+          Start a Conversation
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Dialog for Rename / Delete Confirmation -->
+  <div class="stage7-modal-overlay" id="stage7-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-dialog-title">
+    <div class="stage7-modal-box">
+      <h3 class="stage7-modal-title" id="modal-dialog-title">Modal Title</h3>
+      <p class="stage7-modal-desc" id="modal-dialog-desc">Modal description message.</p>
+
+      <div class="settings-field-group" id="modal-input-wrap" style="margin-bottom: 1.5rem;" hidden>
+        <label class="settings-label" for="modal-rename-input">Thread Title</label>
+        <input class="settings-input" id="modal-rename-input" type="text" autocomplete="off">
+      </div>
+
+      <div class="stage7-modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel-btn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm-btn" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand-title">FRIDAY</div>
+        <p class="footer-disclaimer">Your Personal AI Technology Companion &bull; Conversation History</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 FRIDAY</span>
+        <span>&bull;</span>
+        <a href="dashboard.html">Dashboard</a>
+        <span>&bull;</span>
+        <a href="profile.html">Profile &amp; Settings</a>
+        <span>&bull;</span>
+        <a href="saved.html">Saved Articles</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/news-data.js"></script>
+  <script src="../js/chatbot.js"></script>
+  <script src="../js/history.js"></script>
+</body>
+</html>
