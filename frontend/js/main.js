@@ -44,22 +44,11 @@
       }
     });
 
-    // Handle logout link if clicked
-    profileDropdown.querySelectorAll("[data-logout-btn]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (window.FRIDAY_API && typeof window.FRIDAY_API.logout === "function") {
-          window.FRIDAY_API.logout();
-        }
-        window.location.href = "login.html";
-      });
-    });
-
-    // Check session token validity on page load if user is logged in
+    // Check session token validity silently if a legacy token exists
     if (window.FRIDAY_API && window.FRIDAY_API.isAuthenticated()) {
       window.FRIDAY_API.getMe().then((res) => {
         if (!res.ok) {
-          // Token invalid or expired, clear and let user re-authenticate when needed
+          // Token invalid or expired, clear silently for public browsing
           window.FRIDAY_API.logout();
         } else {
           // Update profile title in dropdown

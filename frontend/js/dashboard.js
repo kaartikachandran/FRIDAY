@@ -585,25 +585,28 @@
       const saveBtn = document.createElement("button");
       saveBtn.type = "button";
       saveBtn.className = "bulletin-action-btn";
-      saveBtn.textContent = "Save";
+      const isAlreadySaved = legacyNews && typeof legacyNews.isArticleSaved === "function" && legacyNews.isArticleSaved(String(article.id));
+      saveBtn.textContent = isAlreadySaved ? "Saved" : "Save";
+      if (isAlreadySaved) saveBtn.style.color = "#16A34A";
+
       saveBtn.addEventListener("click", async (e) => {
         e.stopPropagation();
-        if (api && typeof api.saveArticle === "function" && api.isAuthenticated()) {
-          saveBtn.textContent = "Saving...";
-          const res = await api.saveArticle({
+        if (legacyNews && typeof legacyNews.toggleSavedArticle === "function") {
+          const mappedArticle = {
+            id: String(article.id),
+            category: article.category || "Technology",
             headline: article.headline,
-            url: article.article_url || String(article.id),
-            publisher: article.source_name,
-            category: article.category,
-          });
-          if (res && res.ok) {
-            saveBtn.textContent = "Saved";
-            saveBtn.style.color = "#16A34A";
-          } else {
-            saveBtn.textContent = "Save";
-          }
-        } else {
-          window.location.href = "login.html";
+            publisher: article.source_name || "Verified Source",
+            date: formatRelativeTime(article.published_at),
+            image: article.image_url || "../assets/tech-placeholder.svg",
+            imageAlt: article.headline,
+            summary: article.description || article.headline,
+            sourceUrl: article.article_url,
+            isLive: true,
+          };
+          const result = legacyNews.toggleSavedArticle(String(article.id), mappedArticle);
+          saveBtn.textContent = result.nowSaved ? "Saved" : "Save";
+          saveBtn.style.color = result.nowSaved ? "#16A34A" : "";
         }
       });
 
@@ -1003,6 +1006,9 @@
 
   // --- INITIALIZATION ---
   function init() {
+    if (legacyNews && typeof legacyNews.updateHeaderSavedCount === "function") {
+      legacyNews.updateHeaderSavedCount();
+    }
     wireEvents();
     fetchCategories();
     fetchCompanyDiscovery();

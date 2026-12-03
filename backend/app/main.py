@@ -6,8 +6,9 @@ creation, root status endpoint, and modular routers for auth, users, articles, a
 
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import (
@@ -93,6 +94,12 @@ def create_app() -> FastAPI:
             version="1.0.0",
             status="running",
         )
+
+    # Temporarily disable direct access to frontend login & registration pages (public access mode)
+    @app.get("/pages/login.html", include_in_schema=False)
+    @app.get("/pages/register.html", include_in_schema=False)
+    async def disable_auth_pages() -> RedirectResponse:
+        return RedirectResponse(url="/pages/dashboard.html", status_code=status.HTTP_307_TEMPORARY_REDIRECT)
 
     # Mount Frontend Static Directory (Render unified deployment)
     frontend_dir = PROJECT_ROOT / "frontend"

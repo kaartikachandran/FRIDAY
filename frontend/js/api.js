@@ -435,28 +435,30 @@
     async chatWithAI({ message, conversationId, articleContextId, categoryHint, temperature, history }) {
       return request("/api/ai/chat", {
         method: "POST",
-        body: JSON.stringify({
+        timeoutMs: 25000,
+        body: {
           message,
           conversation_id: conversationId,
           article_context_id: articleContextId,
           category_hint: categoryHint,
           temperature,
           history: history || [],
-        }),
+        },
       });
     },
 
     async summarizeArticle({ articleId, headline, content, publisher, articleUrl, style }) {
       return request("/api/ai/summarize", {
         method: "POST",
-        body: JSON.stringify({
+        timeoutMs: 25000,
+        body: {
           article_id: articleId,
           headline,
           content,
           publisher,
           article_url: articleUrl,
           style: style || "balanced",
-        }),
+        },
       });
     },
 
